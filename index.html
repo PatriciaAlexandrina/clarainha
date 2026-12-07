@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IA com alma · Clã Rainha</title>
+<link href="https://fonts.googleapis.com/css2?family=Arsenal:ital,wght@0,400;0,700;1,400;1,700&family=Montserrat:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+
+  :root{
+    --papel:#ffffff; --creme:#f4ebcc; --creme-papel:#faf3e2; --linha-creme:#e7d9ae;
+    --tinta:#572417; --tinta-profunda:#3c170d; --terracota:#a2552f; --terracota-profunda:#8f3a1f;
+    --dourado:#c8842f; --dourado-claro:#f0c690;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Montserrat',sans-serif;color:var(--tinta);background:var(--papel);line-height:1.7;}
+  .wrap{display:flex;min-height:100vh;}
+
+  /* ===== Sidebar ===== */
+  .sidebar{
+    width:300px;flex-shrink:0;position:sticky;top:0;align-self:flex-start;height:100vh;
+    background:radial-gradient(circle at 30% 20%, #4a1d10 0%, var(--tinta-profunda) 70%);
+    color:var(--creme-papel);display:flex;flex-direction:column;padding:38px 30px;overflow-y:auto;
+  }
+  .brand{font-family:'Arsenal',serif;font-style:italic;font-weight:700;font-size:1.9rem;color:var(--dourado-claro);line-height:1.1;}
+  .brand span{display:block;font-family:'Montserrat',sans-serif;font-style:normal;font-weight:800;font-size:.62rem;letter-spacing:.32em;text-transform:uppercase;color:var(--terracota);margin-top:10px;}
+  nav.toc{margin-top:42px;flex:1;}
+  nav.toc a{
+    display:flex;gap:12px;align-items:baseline;text-decoration:none;color:rgba(244,235,204,.62);
+    font-size:.82rem;padding:9px 0;border-bottom:1px solid rgba(240,198,144,.09);transition:color .2s;
+  }
+  nav.toc a .num{font-family:'Arsenal',serif;font-weight:700;color:var(--terracota);font-size:.8rem;min-width:22px;}
+  nav.toc a:hover{color:var(--dourado-claro);}
+  nav.toc a.active{color:var(--dourado-claro);}
+  nav.toc a.active .num{color:var(--dourado);}
+  .side-foot{margin-top:30px;font-size:.68rem;letter-spacing:.06em;color:rgba(244,235,204,.42);border-top:1px solid rgba(240,198,144,.14);padding-top:18px;}
+
+  /* ===== Conteúdo ===== */
+  main{flex:1;max-width:860px;padding:0 0 100px;}
+  section{padding:72px 70px 20px;scroll-margin-top:0;}
+  .eyebrow{font-weight:800;font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;color:var(--terracota);margin-bottom:16px;}
+  h1{font-family:'Arsenal',serif;font-style:italic;font-weight:700;font-size:3.5rem;line-height:1.05;color:var(--tinta);margin-bottom:18px;}
+  h2{font-family:'Arsenal',serif;font-weight:700;font-size:2.1rem;line-height:1.15;color:var(--tinta);margin-bottom:20px;}
+  h3{font-family:'Montserrat',sans-serif;font-weight:800;font-size:1.02rem;color:var(--terracota-profunda);margin-bottom:8px;letter-spacing:.01em;}
+  p{margin-bottom:16px;font-size:1.02rem;}
+  p.lead{font-size:1.18rem;color:var(--tinta);}
+  strong{color:var(--terracota-profunda);font-weight:600;}
+
+  /* Hero */
+  .hero{background:linear-gradient(160deg,var(--creme) 0%,var(--creme-papel) 100%);border-bottom:3px solid var(--linha-creme);padding-top:96px;padding-bottom:70px;}
+  .hero .subtitle{font-family:'Arsenal',serif;font-style:italic;font-size:1.5rem;color:var(--terracota-profunda);margin-top:4px;}
+  .hero .meta{margin-top:30px;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--terracota);font-weight:600;}
+
+  /* pilar-card */
+  .pilar-card{background:var(--creme-papel);border-left:4px solid var(--terracota);border-radius:4px;padding:22px 26px;margin:22px 0;}
+  .pilar-card .porque{margin-top:16px;padding-top:14px;border-top:1px dashed var(--linha-creme);font-size:.92rem;color:var(--tinta);}
+  .pilar-card .porque b{color:var(--terracota-profunda);}
+
+  /* flag */
+  .flag{background:radial-gradient(circle at 20% 10%, #4a1d10 0%, var(--tinta-profunda) 80%);color:var(--creme-papel);border-radius:6px;padding:28px 32px;margin:26px 0;}
+  .flag .q{font-family:'Arsenal',serif;font-style:italic;font-size:1.45rem;line-height:1.35;color:var(--dourado-claro);}
+  .flag .src{margin-top:12px;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--terracota);}
+
+  /* segment-grid */
+  .segment-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:24px 0;}
+  .segment{background:var(--papel);border:1px solid var(--linha-creme);border-top:3px solid var(--terracota);border-radius:5px;padding:22px 24px;}
+  .segment.alt{border-top-color:var(--tinta-profunda);}
+  .segment h3{margin-bottom:10px;}
+
+  /* exercício */
+  .exercise{background:#fbf6e7;border:1px solid var(--linha-creme);border-radius:6px;padding:24px 28px;margin:26px 0;position:relative;}
+  .exercise::before{content:"EXERCÍCIO";position:absolute;top:-11px;left:24px;background:var(--terracota);color:#fff;font-size:.62rem;font-weight:800;letter-spacing:.2em;padding:3px 12px;border-radius:3px;}
+  .exercise h3{margin-top:4px;}
+  .exercise .prompt{font-family:'Arsenal',serif;font-style:italic;font-size:1.22rem;line-height:1.4;color:var(--tinta);margin:10px 0;}
+
+  /* thread-list */
+  .thread-list{list-style:none;margin:22px 0;}
+  .thread-item{display:flex;gap:16px;align-items:flex-start;margin-bottom:16px;}
+  .thread-item .n{flex-shrink:0;width:32px;height:32px;border-radius:50%;background:var(--tinta-profunda);color:var(--dourado-claro);font-family:'Arsenal',serif;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:.95rem;}
+  .thread-item .txt{padding-top:3px;}
+  .thread-item .txt b{color:var(--terracota-profunda);}
+
+  /* cal-table */
+  .cal-table{width:100%;border-collapse:collapse;margin:22px 0;font-size:.94rem;}
+  .cal-table th{background:var(--tinta-profunda);color:var(--dourado-claro);text-align:left;padding:12px 16px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;}
+  .cal-table td{padding:12px 16px;border-bottom:1px solid var(--linha-creme);}
+  .cal-table tr:nth-child(even) td{background:var(--creme-papel);}
+  .cal-table td b{color:var(--terracota-profunda);}
+
+  /* closing */
+  .closing{background:radial-gradient(circle at 70% 20%, #4a1d10 0%, var(--tinta-profunda) 80%);color:var(--creme-papel);padding:80px 70px;margin-top:40px;}
+  .closing .eyebrow{color:var(--dourado);}
+  .closing h2{color:var(--dourado-claro);font-style:italic;}
+  .closing p{color:rgba(244,235,204,.86);}
+  .closing .task{background:rgba(240,198,144,.08);border:1px solid rgba(240,198,144,.22);border-radius:6px;padding:22px 26px;margin-top:26px;}
+  .closing .task h3{color:var(--dourado-claro);}
+
+  @media (max-width:880px){
+    .wrap{flex-direction:column;}
+    .sidebar{width:100%;height:auto;position:static;flex-direction:row;flex-wrap:wrap;gap:14px 24px;align-items:center;}
+    nav.toc{display:none;}
+    .side-foot{margin-top:0;border:0;padding:0;}
+    section{padding:48px 26px 14px;}
+    h1{font-size:2.4rem;}
+    .segment-grid{grid-template-columns:1fr;}
+  }
+
+/* ===== blocos desta aula, no mesmo vocabulário do padrão ===== */
+nav.toc{margin-top:28px;flex:none}
+nav.toc h4{font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;color:var(--dourado);margin:20px 0 4px;font-weight:800}
+nav.toc a{padding:7px 0}
+.side-foot{flex:none}
+section:not(.hero):not(.closing){border-bottom:1px solid var(--linha-creme);padding-bottom:50px}
+section h2.sec{font-size:2.1rem}
+section h2{font-size:1.45rem;margin:30px 0 14px}
+.sub{font-size:1.18rem}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:24px 0}
+.card{background:var(--papel);border:1px solid var(--linha-creme);border-top:3px solid var(--terracota);border-radius:5px;padding:22px 24px;font-size:.95rem}
+.card i{font-style:normal;font-size:1.7rem;display:block}
+.card b{display:block;color:var(--terracota-profunda);font-weight:800;margin:4px 0 8px}
+.ana{background:var(--creme-papel);border-left:4px solid var(--terracota);border-radius:4px;padding:22px 26px;margin:22px 0;display:flex;gap:18px}
+.ana i{font-style:normal;font-size:2rem}
+.flag{font-family:'Arsenal',serif;font-style:italic;font-size:1.3rem;line-height:1.45;color:var(--dourado-claro)}
+.flag b{color:#fff}
+.draw{margin:24px 0}.draw svg{width:100%;height:auto;display:block}
+ol.steps{list-style:none;counter-reset:s;margin:22px 0}
+ol.steps li{counter-increment:s;position:relative;padding:3px 0 0 48px;margin-bottom:16px;min-height:32px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--tinta-profunda);color:var(--dourado-claro);font-family:'Arsenal',serif;font-weight:700;display:flex;align-items:center;justify-content:center}
+table{width:100%;border-collapse:collapse;margin:22px 0;font-size:.92rem}
+th{background:var(--tinta-profunda);color:var(--dourado-claro);text-align:left;padding:12px 14px;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;vertical-align:top}
+td{padding:12px 14px;border-bottom:1px solid var(--linha-creme);vertical-align:top}
+tr:nth-child(even) td{background:var(--creme-papel)}
+pre{background:#fbf6e7;border:1px solid var(--linha-creme);border-radius:6px;padding:24px 28px 20px;margin:26px 0;position:relative;white-space:pre-wrap;overflow-wrap:break-word;font-family:'Arsenal',serif;font-style:italic;font-size:1.18rem;line-height:1.45;cursor:copy}
+pre::before{content:"CLIQUE PARA COPIAR";position:absolute;top:-11px;left:24px;background:var(--terracota);color:#fff;font:800 .6rem 'Montserrat',sans-serif;letter-spacing:.2em;padding:3px 12px;border-radius:3px}
+pre.ok::before{content:"COPIADO ✓"}
+code{background:var(--creme);padding:1px 7px;border-radius:4px;font-size:.88em}
+a{color:var(--terracota-profunda)}
+/* entrelinha e respiros mais compactos */
+body{line-height:1.4}
+p{margin-bottom:9px!important;font-size:.98rem}
+section{padding:40px 60px 8px}
+section:not(.hero):not(.closing){padding-bottom:28px}
+.hero{padding-top:56px;padding-bottom:40px}
+.closing{padding:48px 60px;margin-top:0}
+.eyebrow{margin-bottom:8px}
+section h2.sec{margin-bottom:10px}
+section h2{margin:20px 0 8px}
+.cols{gap:12px;margin:12px 0}
+.card{padding:14px 18px}
+.ana,.flag{padding:14px 20px;margin:14px 0}
+.flag{line-height:1.3}
+.draw{margin:12px 0}
+ol.steps{margin:12px 0}
+ol.steps li{margin-bottom:6px;padding-top:5px}
+table{margin:12px 0}
+th,td{padding:8px 12px;line-height:1.3}
+pre{margin:18px 0;padding:18px 22px 12px;line-height:1.3}
+table.comp{font-size:.8rem}
+table.comp th,table.comp td{padding:7px 8px}
+table.comp th{font-size:.62rem;letter-spacing:.08em}
+main{max-width:940px}
+details{border:1px solid var(--linha-creme);border-left:4px solid var(--terracota);border-radius:4px;padding:9px 16px;margin:8px 0;background:var(--creme-papel)}
+summary{cursor:pointer;font-weight:600;color:var(--terracota-profunda)}
+@media (max-width:880px){.cols{grid-template-columns:1fr}section{padding:32px 22px 8px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <aside class="sidebar">
+    <div class="brand">Lamirrer<span>Clã Rainha · Aula</span></div>
+    <nav class="toc" id="toc"></nav>
+    <div class="side-foot">Clã Rainha<br>7 e 19 de dezembro de 2026</div>
+  </aside>
+  <main id="main">
+    <section class="hero">
+      <div class="eyebrow">Aula do Clã Rainha · em duas partes</div>
+      <h1>IA com alma</h1>
+      <div class="subtitle">Claude, Codex e o seu jeito: do primeiro pedido ao que você quer construir.</div>
+      <p class="meta">7 e 19 de dezembro de 2026 · Patrícia Lamirrer</p>
+    </section>
+  </main>
+</div>
+<script>
+const card=(i,t,x)=>`<div class="card"><i>${i}</i><b>${t}</b>${x}</div>`;
+const cols=(...a)=>`<div class="cols">${a.join('')}</div>`;
+const ana=(i,x)=>`<div class="ana"><i>${i}</i><div>${x}</div></div>`;
+const flag=x=>`<div class="flag">${x}</div>`;
+const steps=(...a)=>`<ol class="steps">${a.map(x=>`<li>${x}</li>`).join('')}</ol>`;
+// desenho de fluxo: caixas ligadas por setas
+const flow=(...a)=>{const w=190,g=50,W=a.length*w+(a.length-1)*g;return `<div class="draw"><svg viewBox="0 0 ${W} 130">${a.map(([i,t],k)=>{const x=k*(w+g);return `<rect x="${x+2}" y="4" width="${w-4}" height="120" rx="18" fill="#faf3e2" stroke="#a2552f" stroke-width="2"/><text x="${x+w/2}" y="62" font-size="40" text-anchor="middle">${i}</text><text x="${x+w/2}" y="102" font-size="15" font-weight="700" fill="#572417" text-anchor="middle">${t}</text>${k<a.length-1?`<path d="M${x+w+8} 64h30m-10-9l10 9-10 9" stroke="#8f3a1f" stroke-width="3" fill="none"/>`:''}`}).join('')}</svg></div>`};
+
+const P=[
+['Parte 1 · entender','👑','Boas-vindas',`
+<h1>Antes da ferramenta, você</h1>
+<p class="sub">Hoje a gente entende o território com calma. Ninguém precisa instalar nada, tá?</p>
+<h2>Vocês já me contaram o que querem da IA</h2>
+${cols(card('✍️','Roteiros com a minha essência','Ideias de engajamento sem fugir de quem eu sou.'),card('📅','Constância','Publicar sem depender só do pico de criatividade.'),card('🔎','Entender o meu feed','O que funciona, o que não funciona e no que apostar.'),card('📚','E-books, guias e produtos','Transformar o que eu já sei em material.'),card('🛍️','Página de vendas e site','Ter onde apresentar e vender.'),card('🤝','Agentes para o dia a dia','Ajuda, mesmo que eu ainda não saiba para quê.'))}
+${flag('Nenhuma técnica vai funcionar quando a alma tá silenciada. A IA entra para te dar apoio. Quem decide, sente e assina é você. Faz sentido?')}`],
+
+['Parte 1 · entender','🧠','Como a IA responde',`
+<h1>Como a IA responde</h1>
+<p class="sub">Claude e ChatGPT escrevem calculando qual é o próximo pedacinho de texto mais provável.</p>
+${ana('📺','Sabe quando você assiste novela há anos e adivinha a próxima fala da vilã? Você nunca leu o roteiro, mas já viu tanto padrão que acerta. A IA faz isso com uma quantidade absurda de texto. Às vezes acerta lindo, às vezes inventa o capítulo.')}
+${flow(['💬','Você pergunta'],['⚖️','Ela pesa as palavras'],['🎲','Calcula o provável'],['📝','Escreve a resposta'])}
+<h2>Três palavras que você vai ouvir</h2>
+${cols(card('🍪','Token','O pedacinho de texto que a IA lê e escreve. Seu plano tem um limite de uso, como franquia de internet.'),card('🖼','Janela de contexto','O que cabe na mesa de trabalho daquela conversa. Mesa lotada, coisa se perde. Assunto novo, conversa nova.'),card('👻','Alucinação','Quando ela afirma algo errado com a maior segurança do mundo.'))}
+<h2>Experimente agora</h2>
+<p>Complete no chat da aula: <b>"Mulher que se posiciona…"</b>. Repare como cada uma termina de um jeito. O que veio antes na sua vida decide o seu "provável". Com a IA, o que vem antes é o contexto que você entrega.</p>`],
+
+['Parte 1 · entender','🔍','Por que ela erra',`
+<h1>Por que ela erra e como diminuir o erro</h1>
+${ana('💇🏾‍♀️','Você chega num salão novo e diz "faz o de sempre". A profissional pode ser maravilhosa, mas ela não conhece o seu cabelo. Vai no chute. Com contexto, ela acerta.')}
+${cols(card('📆','Ela para no tempo','Aprendeu até uma data. Novidade e preço atual precisam ser conferidos.'),card('📭','Ela não conhece você','Sem informação sobre o seu negócio, entrega o genérico. É aquele texto que tá raso, sem alma.'),card('🧺','Conversa cheia','Muito assunto misturado faz ela se perder.'))}
+<h2>Quando confiar e quando conferir</h2>
+<table><tr><th>Pode usar como ponto de partida</th><th>Sempre confira na fonte</th></tr><tr><td>Ideias, rascunhos, estrutura de aula, organização do que você já falou</td><td>Datas, valores, leis, nomes, citações, estatísticas, saúde e dinheiro</td></tr></table>`],
+
+['Parte 1 · ferramentas','💬','Chat e Projetos',`
+<h1>Chat e Projetos</h1>
+<p class="sub">O ponto de partida. Você conversa, ela responde.</p>
+${ana('☕','O <b>chat</b> é um café com uma consultora que esquece quem você é quando a conversa acaba (a memória dos aplicativos ajuda, mas não substitui um bom contexto). O <b>Projeto</b> é a pasta que ela abre antes de te atender: lá estão o seu negócio, o seu tom e os seus preços.')}
+${cols(card('💬','Chat','Para tirar dúvida, destravar ideia, revisar um texto.'),card('📁','Projeto','Para um assunto que volta sempre: meu Instagram, minha mentoria, meu e-book.'))}
+<h2>Como criar um Projeto</h2>
+${steps('Entre em <a href="https://claude.ai">claude.ai</a> ou no ChatGPT.','No menu lateral, clique em <b>Projetos</b> e depois em <b>novo projeto</b>. Em alguns planos há limite de projetos.','Dê um nome simples, como <b>Meu Instagram</b>.','Em instruções, cole as respostas do documento 1.','Anexe textos seus: legendas, transcrição de áudio, descrição da oferta.','Abra uma conversa dentro do projeto e peça: <i>"Antes de escrever, me diga o que você entendeu sobre mim."</i>')}
+<h2>Exemplo para o que vocês pediram</h2>
+<pre>Quero 5 ideias de roteiro para esta semana. Use as palavras do meu áudio anexado. Uma ideia para quem ainda não me conhece, duas que ensinem algo e duas que mostrem como é trabalhar comigo. Me pergunte o que faltar antes de escrever.</pre>`],
+
+['Parte 1 · ferramentas','🧺','Cowork',`
+<h1>Cowork</h1>
+<p class="sub">Você entrega uma tarefa inteira e ela executa em várias etapas, mexendo nos arquivos que você liberar.</p>
+${ana('🧹','No chat, você pergunta à amiga como organizar o armário. No Cowork, ela entra no quarto e organiza. Por isso mesmo você diz em qual armário ela pode mexer.')}
+${flow(['🎯','Você diz a meta'],['🗺️','Ela mostra o plano'],['👀','Você revisa'],['✅','Ela faz'])}
+${cols(card('🗂️','Exemplo','"Organize esta pasta de fotos por tema e liste as que servem para capa."'),card('📊','Exemplo','"Leia estas planilhas do Instagram e me diga quais formatos tiveram mais salvamentos."'),card('⚠️','Cuidado','Libere uma pasta por vez, com cópia dos arquivos importantes.'))}
+<h2>Passo a passo</h2>
+${steps('Baixe o aplicativo do Claude em <a href="https://claude.com/download">claude.com/download</a> e entre na sua conta.','Tenha um plano pago (o gratuito não inclui o Cowork).','Escolha <b>Cowork</b> na caixa de mensagem. Se não aparecer a opção, sua conta pode estar na tela nova, que junta os dois.','Descreva a tarefa, libere a pasta, leia o plano e só então deixe rodar.')}`],
+
+['Parte 1 · ferramentas','⚡','Claude Code e Codex',`
+<h1>Claude Code e Codex</h1>
+<p class="sub">As duas leem arquivos, criam, corrigem e montam páginas e sistemas. Você conversa em português.</p>
+${ana('👩🏾‍🍳','O chat te passa a receita. O Claude Code e o Codex entram na sua cozinha e cozinham com os seus ingredientes. Você prova antes de servir.')}
+<table><tr><th></th><th>Claude Code</th><th>Codex</th></tr>
+<tr><th>De quem é</th><td>Anthropic (a mesma do Claude)</td><td>OpenAI (a mesma do ChatGPT)</td></tr>
+<tr><th>Arquivo que apresenta você</th><td><code>CLAUDE.md</code></td><td><code>AGENTS.md</code></td></tr>
+<tr><th>Plano</th><td>Pago. Pro: US$ 20 por mês no mensal, mais impostos</td><td>Incluído em planos pagos do ChatGPT, como o Plus</td></tr>
+<tr><th>Onde usar</th><td>Aplicativo (aba Code) ou terminal</td><td>Aplicativo do ChatGPT ou terminal</td></tr></table>
+${flag('Você precisa de <b>uma</b> das duas para começar. Quem já paga ChatGPT começa pelo Codex. Quem prefere o Claude começa pelo Claude Code. Preços e planos consultados em 06/12/2026 e podem mudar.')}`],
+
+['Parte 1 · ferramentas','🧩','Skills, conectores e agentes',`
+<h1>Skills, conectores e agentes</h1>
+${cols(card('📖','Skill','O caderno de receitas da família: o seu jeito de fazer, escrito uma vez, seguido sempre. É um arquivo de texto.'),card('🔌','Conector (você vai ouvir "MCP")','A ponte para outro aplicativo: agenda, Drive, Canva, Notion. O MCP é o padrão de tomada que permite ligar.'),card('👩🏾‍💼','Agente','Uma "funcionária" com uma função definida, que usa skills e conectores para dar conta de uma tarefa.'))}
+${flow(['📖','Sabe o jeito'],['🔌','Alcança o app'],['👩🏾‍💼','Faz a tarefa'])}
+<h2>E o tal do API?</h2>
+${ana('🛵','Pense no delivery. Você pede pelo aplicativo e o entregador leva e traz entre você e o restaurante: isso é a <b>API</b>. A <b>chave de API</b> é a senha da sua conta. O <b>webhook</b> é a notificação "seu pedido saiu para entrega".')}
+${flag('🔐 Chave e senha nunca vão para print, gravação de aula, grupo de WhatsApp ou conversa com a IA. Quem tem a sua chave age no seu lugar.')}`],
+
+['Parte 1 · o mapa','🗺️','Cérebro, GitHub e Supabase',`
+<h1>Cérebro, GitHub e Supabase</h1>
+<p class="sub">Hoje é só o mapa. A mão na massa fica para o dia 19.</p>
+${cols(card('🧠','Obsidian: o cérebro','Um caderno de notas que se ligam entre si, guardado no seu computador. O que você aprende fica lá e a IA pode consultar.'),card('🕰️','Git: o álbum de fotos','Tira um retrato do projeto a cada mudança. Deu ruim, você volta para o retrato anterior.'),card('🗄️','GitHub: o cofre do álbum','Guarda esses retratos na internet. Deixe o seu como <b>privado</b>.'),card('📇','Supabase: o fichário com chave','Guarda dados que mudam: contatos, alunas, pedidos. Dado de gente pede cuidado e respeito à LGPD.'))}
+${flow(['🧠','O que eu sei'],['⚡','A IA constrói'],['🗄️','Fica guardado'],['📇','Os contatos entram'])}
+<h2>Do fácil para o mais elaborado</h2>
+${cols(card('1️⃣','Começo','Chat e Projeto'),card('2️⃣','Depois','Arquivo de contexto e primeira skill'),card('3️⃣','Em seguida','Cérebro e conectores'),card('4️⃣','Quando houver o que guardar','GitHub e Supabase'))}`],
+
+['Parte 1 · o mapa','🪑','Onde você trabalha e onde tudo mora',`
+<h1>Onde você trabalha e onde tudo mora</h1>
+<p class="sub">Palavras que a IA vai usar com você. Basta reconhecer.</p>
+<h2>Onde você conversa com ela</h2>
+${cols(card('🖼','Aplicativo','Mais visual e gentil para começar.'),card('⌨️','Terminal','A janelinha de texto (no Windows, PowerShell). Assusta no início, mas você conversa em português e ela pede autorização antes de agir.'),card('🧑🏾‍💻','Editor (VS Code, Antigravity)','Uma bancada onde você vê os arquivos de um lado e conversa do outro. Fica para depois.'))}
+<h2>Onde o que você cria vai morar</h2>
+${ana('🎭','Pense num show. O palco, a luz e a cantora que o público vê são o <b>front-end</b>. A coxia, o som e quem confere os ingressos são o <b>back-end</b>.')}
+${cols(card('🎨','Front-end','A página, as cores, os botões, o formulário.'),card('⚙️','Back-end','O que acontece por trás: guardar o contato, enviar o aviso.'),card('🏘️','Hospedagem','O endereço onde a página fica no ar. Publicar também se chama <b>deploy</b>.'),card('🏠','VPS','Um servidor só seu, pago por mês, para sistema ou robô que fica ligado. <b>Você não precisa disso agora.</b>'))}
+<h2>Duas dicas que poupam o seu plano</h2>
+${cols(card('📄','Prefira texto puro','Arquivo <code>.md</code> ou texto colado é um caderno aberto. PDF e print dão mais trabalho para ela ler.'),card('🗂️','Um contexto por assunto','O arquivo principal fala de você. Cada pasta de projeto ganha o seu, só com o que é daquele projeto.'),card('📨','Peça completo de uma vez','Diga o objetivo, para quem é e o formato numa mensagem só.'))}`],
+
+['Parte 1 · na prática','🌱','Do seu desejo à ferramenta',`
+<h1>Do seu desejo à ferramenta</h1>
+<table><tr><th>Você quer</th><th>Comece em</th><th>Separe antes</th><th>Primeiro pedido</th></tr>
+<tr><td>✍️ Roteiros com essência</td><td>Projeto no chat</td><td>Áudios seus</td><td>"Me dê 4 ideias usando as minhas palavras"</td></tr>
+<tr><td>📅 Constância</td><td>Projeto no chat</td><td>Quanto tempo você tem e sua fase do ciclo</td><td>"Monte um calendário que caiba nisso"</td></tr>
+<tr><td>🔎 Entender o feed</td><td>Chat com prints ou números</td><td>3 posts que foram bem e 3 que não</td><td>"O que se repete nos que foram bem?"</td></tr>
+<tr><td>📚 E-book ou guia</td><td>Projeto, depois Cowork</td><td>Aulas, anotações, perguntas das clientes</td><td>"Proponha o sumário antes de escrever"</td></tr>
+<tr><td>🛍️ Página e site</td><td>Claude Code ou Codex</td><td>Oferta, preço, fotos, cores</td><td>"Faça uma tela só e me mostre"</td></tr>
+<tr><td>🤝 Agente</td><td>Skill</td><td>Uma tarefa que você repete toda semana</td><td>"Me entreviste e transforme em uma skill"</td></tr></table>
+<h2>"Ainda não sei para que serve um agente"</h2>
+<p class="sub">Sugestões para o dia a dia:</p>
+${cols(card('🌅','Assistente da semana','Olha o que ficou pendente e te ajuda a escolher o que cabe.'),card('🎙️','Transforma áudio em conteúdo','Você fala, ela organiza sem trocar as suas palavras.'),card('💌','Rascunho de respostas','Prepara a resposta para dúvidas repetidas. Você revisa e envia.'),card('👀','Revisora de essência','Lê o texto e aponta onde tá raso.'))}`],
+
+['Parte 1 · na prática','✨','O que a IA faz por mim',`
+<h1>O que a IA já faz por mim</h1>
+<table><tr><th>Vocês pediram</th><th>Como eu uso</th></tr>
+<tr><td>Roteiros com essência</td><td>Ela escreve ganchos e roteiros no meu tom, com a lista do que eu não quero ver</td></tr>
+<tr><td>Constância</td><td>Monta calendário e lotes de conteúdo e organiza no Trello</td></tr>
+<tr><td>Entender o feed</td><td>Puxa números do Instagram e monta painel. Parte dos dados eu ainda pego no próprio Instagram</td></tr>
+<tr><td>E-books e produtos</td><td>Apresentações, PDFs, e-mails, quiz e documentos</td></tr>
+<tr><td>Página e site</td><td>Constrói páginas. Umas já no ar, outras em protótipo</td></tr>
+<tr><td>Agentes</td><td>Edição de vídeo, tráfego, revisão da semana e consulta ao cérebro</td></tr></table>
+${flag('Verdade sem enfeite: ela erra, eu reviso tudo e isso foi sendo afinado com o tempo. Ninguém chega lá na primeira semana, e tá tudo bem. Cada uma no seu ritmo, né?')}
+<p>Essa própria apresentação foi montada conversando com o Claude Code. 💛</p>`],
+
+['Tarefas','📝','Suas tarefas',`
+<h1>Suas tarefas</h1>
+${cols(card('1️⃣','Hoje → até 19/12','Preencher os dois documentos: <b>Antes de pedir, se apresente</b> e <b>Olhar em volta sem se comparar</b>.'),card('2️⃣','Chega quarta, 09/12','<b>Juntar a sua voz:</b> áudios, gravações, conversas sem identificação e publicações.'),card('3️⃣','Chega segunda, 14/12','<b>Preparar o terreno:</b> computador, contas e instalações.'))}
+${flag('Se a semana apertar, faça o documento 1. Com ele você já consegue acompanhar o dia 19.')}`],
+
+['Parte 2 · instalar','🧰','Antes de instalar',`
+<h1>Antes de instalar</h1>
+${cols(card('💻','Computador','Windows 10 ou mais novo, ou Mac com macOS 13 ou mais novo, com 4 GB de memória. O celular não dá conta da prática.'),card('🌐','Internet e bateria','Carregador por perto.'),card('💳','Um plano pago','Claude <b>ou</b> ChatGPT. O plano gratuito do Claude não inclui Claude Code.'),card('📂','Uma pasta','Crie em Documentos uma pasta chamada <b>Meu cérebro</b>.'))}
+${flag('Escolha <b>um</b> caminho: o aplicativo (mais visual, recomendado para começar) ou o terminal. Travou? Tire print da mensagem de erro, sem senha aparecendo, e me chama.')}`],
+
+['Parte 2 · instalar','🟠','Instalar Claude Code',`
+<h1>Instalar o Claude Code</h1>
+<h2>Caminho A: aplicativo (sem terminal)</h2>
+${steps('Entre em <a href="https://claude.com/download">claude.com/download</a> e baixe a versão do seu computador.','Instale e abra o aplicativo.','Entre com a sua conta que tem plano pago.','Clique na aba <b>Code</b>.','Escolha trabalhar no computador (<b>Local</b>), clique em <b>Open folder</b> e selecione a pasta <b>Meu cérebro</b>.','Deixe o modo <b>Manual</b>, que pede a sua autorização antes de mudar qualquer coisa.','Escreva: <i>"Oi! Me explique em palavras simples o que tem nesta pasta."</i>')}
+<h2>Caminho B: terminal no Windows</h2>
+${steps('Aperte <b>Windows + X</b> e escolha <b>Terminal</b> ou <b>Windows PowerShell</b>.','Cole e aperte Enter:<pre>irm https://claude.ai/install.ps1 | iex</pre>','Feche a janela e abra outra.','Confira. Deve aparecer um número de versão:<pre>claude --version</pre>','Digite e faça login pelo navegador:<pre>claude</pre>')}
+<h2>Caminho B: terminal no Mac</h2>
+${steps('Aperte <b>Cmd + Espaço</b>, digite <b>Terminal</b> e Enter.','Cole e aperte Enter:<pre>curl -fsSL https://claude.ai/install.sh | bash</pre>','Confira e abra:<pre>claude --version</pre><pre>claude</pre>')}
+<p><a href="https://code.claude.com/docs/en/setup">Guia oficial</a></p>`],
+
+['Parte 2 · instalar','⚫','Instalar Codex',`
+<h1>Instalar o Codex</h1>
+<h2>Caminho A: aplicativo</h2>
+${steps('Baixe o aplicativo do ChatGPT para computador pelo <a href="https://learn.chatgpt.com/docs/quickstart">guia oficial</a>.','Instale e entre com a sua conta do ChatGPT.','Abra o Codex e escolha a pasta <b>Meu cérebro</b>.','Escreva: <i>"Me explique em palavras simples o que tem nesta pasta."</i>')}
+<h2>Caminho B: terminal</h2>
+<p><b>Windows (PowerShell)</b></p><pre>powershell -ExecutionPolicy ByPass -c "irm https://chatgpt.com/codex/install.ps1 | iex"</pre>
+<p><b>Mac (Terminal)</b></p><pre>curl -fsSL https://chatgpt.com/codex/install.sh | sh</pre>
+${steps('Depois de instalar, feche e abra o terminal.','Digite <code>codex</code>.','Escolha <b>Sign in with ChatGPT</b>.')}`],
+
+['Parte 2 · instalar','🧠','Obsidian, GitHub, Supabase',`
+<h1>Obsidian, GitHub e Supabase</h1>
+<h2>🧠 Obsidian</h2>
+${steps('Baixe em <a href="https://obsidian.md/download">obsidian.md/download</a> e instale.','Ao abrir, escolha <b>abrir pasta como cofre</b> (Open folder as vault).','Selecione a pasta <b>Meu cérebro</b>.','Crie a primeira nota: <b>Quem eu sou</b>.')}
+<h2>🗄️ GitHub</h2>
+${steps('Entre em <a href="https://github.com">github.com</a> e clique em <b>Sign up</b>.','Informe e-mail, senha e nome de usuária, e confirme o código que chega por e-mail.','Ative a verificação em duas etapas nas configurações.','Quando criar um repositório, marque <b>Private</b>.')}
+<h2>📇 Supabase</h2>
+${steps('Entre em <a href="https://supabase.com">supabase.com</a> e clique em <b>Start your project</b>.','Entre com a conta do GitHub.','Crie uma organização e um projeto de teste, no plano gratuito.','Guarde a senha do banco num lugar seguro. Escolha a região de São Paulo.','No dia 19 usamos só dados inventados.')}`],
+
+['Parte 2 · praticar','📄','O seu arquivo de contexto',`
+<h1>O arquivo que apresenta você</h1>
+${ana('📇','É a ficha que toda funcionária nova leria no primeiro dia. No Claude Code chama <code>CLAUDE.md</code>, no Codex chama <code>AGENTS.md</code>. É texto puro.')}
+${steps('Coloque o documento 1 preenchido dentro da pasta <b>Meu cérebro</b>.','Abra a pasta no Claude Code ou no Codex.','Peça (troque o nome do arquivo se for Codex):<pre>Leia o meu documento "Antes de pedir, se apresente". Me faça até 5 perguntas sobre o que ficou vago, uma por vez. Depois crie o CLAUDE.md com as minhas palavras, curto, sem inventar nada sobre mim.</pre>','Leia linha por linha. O que não parece você, peça para mudar.','Abra uma conversa nova e teste: <i>"Quem eu sou e o que eu nunca diria?"</i>')}`],
+
+['Parte 2 · praticar','🚀','Três primeiros pedidos',`
+<h1>Três primeiros pedidos</h1>
+<h2>✍️ Roteiros</h2><pre>Com base no meu arquivo de contexto e nos meus áudios transcritos, proponha 4 roteiros para as próximas duas semanas. Respeite o tempo que eu tenho. Mostre as ideias antes de escrever.</pre>
+<h2>🛍️ Uma página simples</h2><pre>Crie uma página de uma tela só para a minha oferta, com as minhas cores. Não invente depoimento, número nem promessa de resultado. Abra para eu ver.</pre>
+<h2>🕰️ Salvar o retrato</h2><pre>Salve uma versão deste projeto com Git e me explique em uma frase como volto atrás. Se precisar instalar algo, me peça antes.</pre>
+${flag('Leia o que ela pede para fazer antes de autorizar. Você governa, ela ajuda. 👑')}`]
+];
+
+// ===== versão 2: explicações longas e parte 2 em missões =====
+const txt=(t,...ps)=>`<h2>${t}</h2>${ps.map(p=>`<p style="margin:0 0 12px;max-width:860px">${p}</p>`).join('')}`;
+const MAIS={
+'Boas-vindas':txt('Primeiro: o que é essa tal de IA?','Inteligência artificial, do jeito que vamos usar aqui, é um programa de computador que entende o que você escreve ou fala e responde em texto, como numa conversa. Você não precisa saber programar. Você precisa saber explicar o que quer, e isso você treina.','Os nomes que você mais vai ouvir são <b>ChatGPT</b> (da empresa OpenAI) e <b>Claude</b> (da empresa Anthropic). Pense em duas marcas diferentes de um mesmo tipo de produto.','Se você nunca abriu nenhum dos dois, você está no lugar certo. Pergunta boba aqui não existe, tá?'),
+'Como a IA responde':txt('Explicando com calma','A IA foi "treinada": leu uma quantidade enorme de textos e aprendeu como as palavras costumam andar juntas. Quando você escreve "bom", ela sabe que "dia" tem muita chance de vir depois.','Ela faz isso pedacinho por pedacinho, relendo o que já está na conversa antes de escrever o próximo. Por isso <b>o jeito que você pergunta muda a resposta</b>.','Repare no tamanho do pedido:<br>• Pedido curto: "faz um post sobre autoestima". Vem um texto que qualquer pessoa poderia ter publicado.<br>• Pedido com contexto: "sou trancista, minha cliente chega com vergonha do cabelo em transição, quero um post que acolha sem prometer milagre, do jeito que eu falo". Agora ela tem por onde começar.'),
+'Por que ela erra':txt('Explicando com calma','A IA não sabe que está errada. Ela escreve a frase que parece certa, com o mesmo tom de certeza para o que é verdade e para o que é invenção. O nome disso é <b>alucinação</b>.','Exemplos do que pode acontecer: inventar o título de um livro, atribuir uma frase a uma autora que nunca disse aquilo, errar o valor de um imposto.','O que fazer: dê informação, peça que ela diga quando não souber, e confira o que for sério. Você pode escrever: <i>"Se você não tiver certeza, me diga que não sabe."</i>'),
+'Chat e Projetos':txt('O que exatamente é cada um','<b>Chat</b> é a tela com uma caixa de escrever embaixo. Você digita (ou fala pelo microfone), aperta enviar e a resposta aparece. Cada "nova conversa" começa uma folha nova.','<b>Projeto</b> é uma pastinha dentro do próprio site ou aplicativo. Você guarda ali explicações e arquivos, e toda conversa aberta dentro dela já parte deles. Você escreve quem é uma vez só.','<b>Quando usar:</b> pergunta solta vai no chat. Assunto que volta toda semana vira Projeto.'),
+'Cowork':txt('O que exatamente é','É um jeito de usar o Claude em que, além de responder, ele <b>faz</b>: abre os arquivos que você liberou, lê, cria, renomeia, organiza, em várias etapas seguidas.','A diferença na prática: no chat você pergunta "como separo minhas fotos?" e recebe uma explicação. No Cowork você pede "separe as fotos desta pasta" e a pasta aparece separada.','Como ele mexe em arquivo de verdade, comece com cópias. Assim, se o resultado não agradar, o original continua lá.'),
+'Claude Code e Codex':txt('O que exatamente é','O nome tem "code" (código), e isso assusta. Código é o texto que o computador entende, aquele que faz um site existir. Quem escreve o código aqui é a IA. Você diz em português o que quer.','Eles trabalham dentro de <b>uma pasta do seu computador</b> que você escolhe. Ali criam páginas, documentos, planilhas e pequenos sistemas.','<b>Preciso disso para fazer roteiro?</b> Não precisa. Para roteiro e legenda, um Projeto no chat resolve muito bem. Claude Code e Codex fazem diferença quando você quer construir algo ou deixar o seu jeito guardado em arquivos.'),
+'Skills, conectores e agentes':txt('Um exemplo que junta os três','Toda segunda você precisa montar os posts da semana. A <b>skill</b> é o texto que explica como você faz isso: quantos posts, em que tom, o que nunca entra. O <b>conector</b> deixa a IA olhar a sua agenda. O <b>agente</b> é quem usa os dois e te entrega a proposta para você aprovar.','Comece pela skill. Se você consegue explicar a tarefa para uma assistente nova, consegue criar uma.'),
+'Cérebro, GitHub e Supabase':txt('Para que cada um serve na sua vida','<b>Obsidian:</b> sabe aquelas ideias espalhadas em bloco de notas, áudio e print? Ele junta tudo em notas que você pode ligar umas às outras. As notas são arquivos seus, no seu computador.','<b>Git e GitHub:</b> sabe o arquivo "final", "final 2", "final agora vai"? O Git guarda o histórico sem essa bagunça, e o GitHub deixa uma cópia fora do seu computador.','<b>Supabase:</b> quando alguém preenche um formulário na sua página, essa informação precisa cair em algum lugar protegido. É esse lugar. Para postar no Instagram, você não precisa dele.')};
+
+const missao=(o,t,ent,porq,prep,passos,pedido,certo,trava)=>['Parte 2 · missões',o,t,`<h1>${t}</h1><p class="sub"><b>Você sai com:</b> ${ent}</p>
+${txt('Por que fazer isso',porq)}
+${cols(card('🎒','Separe antes',prep),card('✅','Deu certo quando',certo),card('🆘','Se travar',trava))}
+<h2>Passo a passo</h2>${steps(...passos)}
+<h2>Pedido para copiar (clique no quadro)</h2><pre>${pedido}</pre>`];
+
+const NOVAS=[
+['Parte 2 · missões','🗓️','O que vamos construir',`<h1>Sábado, 19/12: mão na massa</h1><p class="sub">Das 9h às 12h. Cada uma no seu computador, no seu ritmo.</p>
+<table><tr><th>Horário</th><th>O que fazemos</th><th>Você sai com</th></tr>
+<tr><td>9h00</td><td>Chegada e conferência das instalações</td><td>Ferramenta aberta e funcionando</td></tr>
+<tr><td>9h30</td><td>Missão 1: me apresentar para a IA</td><td>Seu arquivo de contexto</td></tr>
+<tr><td>10h00</td><td>Missão 2: banco de roteiros</td><td>Ideias e 2 roteiros escritos</td></tr>
+<tr><td>10h30</td><td>Pausa</td><td>Água e xixi 💛</td></tr>
+<tr><td>10h40</td><td>Missão 3: minha primeira página</td><td>Uma página aberta no seu computador</td></tr>
+<tr><td>11h20</td><td>Missão 4: minha primeira skill</td><td>Uma tarefa repetida ensinada à IA</td></tr>
+<tr><td>11h45</td><td>Salvar, tirar dúvidas e escolher o próximo passo</td><td>Um plano seu</td></tr></table>
+${flag('Publicar a página na internet, GitHub e Supabase: eu demonstro, se der tempo. Ninguém precisa terminar tudo. Quem concluir a missão 1 já saiu com a base.')}
+${txt('Quem não tem plano pago','Pode acompanhar as missões 1, 2 e 4 usando o chat gratuito: onde o passo falar em "abrir a pasta", anexe o documento na conversa e copie a resposta para um arquivo seu. A missão 3 também dá para ver no chat, com menos recursos.')}`],
+missao('📄','Missão 1: me apresentar para a IA','um arquivo de texto que conta quem você é, o que vende e como fala.','Sem isso, cada conversa começa do zero e o texto sai raso. Com ele, a IA lê sobre você antes de responder.','O documento 1 preenchido, dentro da pasta <b>Meu cérebro</b>.',['Abra o aplicativo (Claude, aba <b>Code</b>, ou Codex).','Escolha a pasta <b>Meu cérebro</b>. É só nela que vamos trabalhar.','Cole o pedido abaixo. No Codex, troque CLAUDE.md por AGENTS.md.','Responda as perguntas dela, uma por vez. Pode ser do seu jeito falado.','Quando ela pedir autorização para criar o arquivo, leia e aprove.','Leia o arquivo. Corrija tudo que não parece você.'],'Leia o meu documento "Antes de pedir, se apresente". Eu sou iniciante, então fale simples. Me faça até 5 perguntas sobre o que ficou vago, uma por vez. Depois crie o arquivo CLAUDE.md com as minhas palavras, curto, sem inventar nada sobre mim. Me mostre antes de salvar.','Você abre uma conversa nova, pergunta "quem eu sou e o que eu nunca diria?" e se reconhece na resposta.','Anexe o documento direto na conversa e peça o mesmo.'),
+missao('✍️','Missão 2: banco de roteiros','10 ideias de conteúdo e 2 roteiros escritos com as suas palavras.','Constância fica mais leve quando a ideia já está guardada e você grava no dia em que tem energia.','Um áudio seu transcrito (da tarefa 2) e 3 posts que foram bem.',['Coloque a transcrição e os posts na pasta.','Cole o pedido abaixo.','Marque as ideias que parecem suas e descarte as outras sem dó.','Peça o roteiro de 2 delas.','Leia em voz alta. Onde travar a língua, peça para reescrever do seu jeito.'],'Leia o meu CLAUDE.md, a transcrição do meu áudio e meus posts. Crie 10 ideias de conteúdo: 4 em que a minha cliente se reconheça, 3 que ensinem algo e 3 que mostrem como é trabalhar comigo. Só as ideias, uma linha cada. Espere eu escolher 2 e então escreva cada roteiro com começo, contexto, entrega e fechamento.','Você lê o roteiro e pensa "eu falaria isso".','Diga o que incomodou: "tá formal demais", "eu não uso essa palavra". Corrigir faz parte.'),
+missao('🛍️','Missão 3: minha primeira página','uma página com quem você é, o que oferece e um botão para falar com você.','Muita venda se perde porque a pessoa não encontra a informação. A página organiza tudo num lugar só.','Nome da oferta, para quem é, o que inclui, preço (se quiser mostrar), 1 foto sua, suas cores e o seu link de WhatsApp.',['Crie dentro da pasta uma pasta chamada <b>pagina</b> e coloque a foto.','Cole o pedido abaixo, completando as partes entre colchetes.','Peça para abrir a página no navegador.','Mude uma coisa de cada vez: "deixe o título maior", "troque a cor do botão".','Abra no tamanho de celular, ou peça para ela conferir.'],'Crie uma página de uma tela só, dentro da pasta "pagina". Oferta: [nome]. Para quem: [descreva]. O que inclui: [itens]. Preço: [valor ou não mostrar]. Cores: [suas cores]. Foto: [nome do arquivo]. Botão para o WhatsApp: [seu link]. Não invente depoimento, número nem promessa de resultado. Depois abra para eu ver.','A página abre no seu computador. <b>Ela ainda não está na internet</b>, só você vê.','Peça: "explique o que deu errado em palavras simples". Mande print do erro.'),
+missao('📖','Missão 4: minha primeira skill','uma receita escrita de uma tarefa que você repete.','Você explica uma vez e para de repetir a explicação toda semana.','Uma tarefa repetida. Exemplos: responder "quanto custa?", transformar áudio em legenda, planejar a semana.',['Escolha <b>uma</b> tarefa só.','Cole o pedido abaixo.','Responda a entrevista contando como você faz hoje.','Teste a skill com um caso inventado.','Diga o que ficou diferente do seu jeito e peça o ajuste.'],'Quero criar a minha primeira skill. A tarefa é: [descreva]. Me entreviste, uma pergunta por vez, sobre como eu faço hoje, o que não pode faltar e o que eu nunca faria. Depois escreva a skill em português simples, me mostre, e só salve com o meu ok.','Você testa e o resultado sai no seu padrão.','Salve o texto como um documento comum e cole no começo da conversa. Já ajuda muito.'),
+['Parte 2 · missões','🌙','Salvar e continuar',`<h1>Salvar e continuar</h1>
+${txt('Guarde o seu trabalho','Tudo que você fez está na pasta <b>Meu cérebro</b>. Faça uma cópia dela em um pendrive ou no seu drive. Quem quiser conhecer o Git, pode pedir:')}<pre>Salve uma versão desta pasta com Git e me explique em uma frase como volto atrás. Se precisar instalar algo, me peça antes. Não envie nada para a internet.</pre>
+${cols(card('🕊️','Recolhimento','Só organize a pasta e releia o seu arquivo.'),card('🎨','Criação','Escreva mais roteiros ou uma segunda skill.'),card('📣','Expansão','Grave um dos roteiros ou ajuste a página para publicar.'),card('🌾','Colheita','Veja o que funcionou e atualize o seu arquivo.'))}
+${flag('Escolha um próximo passo, do tamanho da sua energia. Faz sentido, rainha?')}`]];
+P.forEach(p=>{if(MAIS[p[2]])p[3]=p[3].replace(/(<h1>[\s\S]*?<\/h1>(\s*<p class="sub">[\s\S]*?<\/p>)?)/,'$1'+MAIS[p[2]])});
+for(let k=P.length-1;k>=0;k--)if(P[k][0]==='Parte 2 · praticar')P.splice(k,1);
+const porque={
+'Antes de instalar':txt('O que é instalar?','É colocar um programa dentro do seu computador, como você baixa um aplicativo no celular. Você baixa um arquivo, abre, vai clicando em continuar e faz o login.','<b>Baixe só pelos links oficiais</b> desta página. Faça isso em casa, na semana, para chegar no sábado com calma.'),
+'Instalar Claude Code':txt('Qual caminho eu escolho?','Se você é iniciante, faça <b>apenas o caminho A</b> e ignore o resto da tela. O caminho B é para quem prefere o terminal. Faça um ou outro.'),
+'Instalar Codex':txt('Para quem é','Para quem vai usar a conta do ChatGPT. Quem escolheu o Claude pula esta tela. Iniciante faz apenas o caminho A.'),
+'Obsidian, GitHub, Supabase':txt('O que é obrigatório','Para o sábado, o <b>Obsidian</b> ajuda, e GitHub e Supabase são para conhecer. Se travar neles, siga em frente. Nomes de botões podem mudar um pouco com as atualizações.')};
+P.forEach(p=>{if(porque[p[2]])p[3]=p[3].replace(/(<h1>[\s\S]*?<\/h1>)/,'$1'+porque[p[2]])});
+P.push(...NOVAS);
+
+
+// comparativo no fim da parte "Claude Code e Codex"
+P.find(p=>p[2]==='Claude Code e Codex')[3]+=`<h2>Resumindo: quem é quem</h2>
+<table class="comp"><tr><th>Nome</th><th>O que é</th><th>Onde funciona</th><th>Mexe nos seus arquivos?</th><th>Plano</th><th>Use para</th></tr>
+<tr><td><b>Chat</b> (Claude ou ChatGPT)</td><td>Conversa: você pergunta, ela responde</td><td>Site, computador e celular</td><td>Só no que você anexa</td><td>Tem gratuito</td><td>Dúvida, ideia, revisão de texto</td></tr>
+<tr><td><b>Projetos</b></td><td>Pasta dentro do chat que guarda o seu contexto</td><td>Site, computador e celular</td><td>Só no que você anexa</td><td>Depende do plano, confira o seu</td><td>Instagram, mentoria, e-book</td></tr>
+<tr><td><b>Cowork</b> (Claude)</td><td>Executa uma tarefa em várias etapas</td><td>Site, app e celular. Para os arquivos do computador, app aberto nele</td><td>Sim, no que você liberar</td><td>Pago</td><td>Organizar pastas, ler planilhas, montar materiais</td></tr>
+<tr><td><b>Claude Code</b></td><td>Constrói páginas, arquivos e sistemas</td><td>Computador: app (aba Code) ou terminal</td><td>Sim, na pasta escolhida</td><td>Pago</td><td>Página, site, skills, cérebro</td></tr>
+<tr><td><b>Codex</b></td><td>O equivalente da OpenAI ao Claude Code</td><td>Computador: app do ChatGPT ou terminal</td><td>Sim, na pasta escolhida</td><td>Planos pagos do ChatGPT</td><td>Página, site, skills, cérebro</td></tr></table>
+<div class="flag">Em uma frase: no <b>chat</b> você conversa, no <b>Projeto</b> ela lembra o contexto, no <b>Cowork</b> ela faz a tarefa, no <b>Code</b> e no <b>Codex</b> ela constrói com você.</div>`;
+
+// números reais e cálculo de tempo na seção "O que a IA faz por mim"
+P.find(p=>p[2]==='O que a IA faz por mim')[3]+=`<h2>Em números: o que está nas minhas pastas</h2>
+<p>Contagem feita em 06/12/2026, de arquivos criados ou atualizados desde 08/07/2026. Inclui versões e rascunhos.</p>
+<div class="cols">${card('🖥️','217 páginas e apresentações','Arquivos HTML.')}${card('📕','63 PDFs e 18 documentos Word','Materiais, propostas e cartilhas.')}${card('📝','268 textos de trabalho','Roteiros, planos e dossiês.')}${card('🧠','199 notas no meu cérebro','Total hoje no Obsidian.')}${card('📖','16 skills instaladas','Funções que eu chamo quando preciso.')}${card('🔁','31 correções guardadas','Coisas que eu ensinei uma vez para não repetir.')}</div>
+<h2>No meu dia: quanto tempo eu estimo que ganhei</h2>
+<p>As horas abaixo são <b>estimativa</b>, porque nunca cronometrei.</p>
+<table><tr><th>Área</th><th>Sozinha</th><th>Com IA e minha revisão</th><th>Ganho</th></tr>
+<tr><td>Conteúdo</td><td>100h</td><td>35h</td><td><b>65%</b></td></tr>
+<tr><td>Apresentações e documentos</td><td>60h</td><td>18h</td><td><b>70%</b></td></tr>
+<tr><td>Sites e páginas</td><td>80h</td><td>20h</td><td><b>75%</b></td></tr>
+<tr><td>Sistemas</td><td>200h</td><td>60h</td><td><b>70%</b></td></tr>
+<tr><td>Tráfego e métricas</td><td>30h</td><td>12h</td><td><b>60%</b></td></tr>
+<tr><td>Organização</td><td>50h</td><td>18h</td><td><b>64%</b></td></tr>
+<tr><td>Estudo</td><td>52h</td><td>8h</td><td><b>85%</b></td></tr>
+<tr><td>Método e vendas</td><td>50h</td><td>18h</td><td><b>64%</b></td></tr>
+<tr><td>Esta aula</td><td>14h</td><td>3h</td><td><b>79%</b></td></tr>
+<tr><td><b>Total</b></td><td><b>636h</b></td><td><b>192h</b></td><td><b>70%</b></td></tr></table>
+<div class="cols">${card('🧮','A conta','636h − 192h = 444h<br>444 ÷ 636 = 70%')}${card('🌿','Conta conservadora','50% de 636h = 318h<br>318h ÷ 21 semanas = cerca de 15h por semana')}</div>
+<div class="flag">Na conta mais cuidadosa, é como ganhar quase dois dias de trabalho por semana. Levou meses para afinar, eu reviso tudo e a IA erra. Tempo ganho também é para descansar, tá?</div>`;
+
+// tarefas com a entrevista das quatro inteligências
+P.find(p=>p[2]==='Suas tarefas')[3]=`<h1>Suas tarefas</h1>
+${cols(card('1️⃣','Hoje → até 19/12','Três documentos: <b>Entrevista com você mesma</b>, <b>Antes de pedir, se apresente</b> e <b>Olhar em volta sem se comparar</b>.'),card('2️⃣','Chega quarta, 09/12','<b>Juntar a sua voz:</b> áudios, conversas sem identificação e publicações.'),card('3️⃣','Chega segunda, 14/12','<b>Preparar o terreno:</b> computador, contas e instalações.'))}
+<h2>A entrevista: antes da Artificial, as outras quatro</h2>
+<table><tr><th>Inteligência</th><th>O que você escuta em você</th></tr>
+<tr><td><b>Autoral</b></td><td>O que é só seu, sem fórmula emprestada</td></tr>
+<tr><td><b>Ancestral</b></td><td>O que vem de antes: família, território, comunidade</td></tr>
+<tr><td><b>Afetiva</b></td><td>O que se sente perto de você e do seu trabalho</td></tr>
+<tr><td><b>Arquetípica</b></td><td>As forças que as pessoas reconhecem em você</td></tr>
+<tr><td><b>Artificial</b></td><td>No dia 19: organiza e amplia o que você trouxe</td></tr></table>
+${flag('Se a semana apertar, faça a entrevista e o documento 1. Com eles você já acompanha o dia 19.')}`;
+
+// seção "Do seu desejo à ferramenta": um pouco de Chat, bastante Projetos e Cowork
+const pedido=(t,x)=>`<h3>${t}</h3><pre>${x}</pre>`;
+P.find(p=>p[2]==='Do seu desejo à ferramenta')[3]+=`
+<h2>A receita de um bom pedido</h2>
+<table><tr><th>Parte</th><th>O que dizer</th></tr>
+<tr><td><b>Quem eu sou</b></td><td>O seu contexto, em poucas linhas</td></tr>
+<tr><td><b>O que eu quero</b></td><td>A entrega: roteiro, sumário, lista</td></tr>
+<tr><td><b>Com base em quê</b></td><td>O áudio, o documento, a pasta</td></tr>
+<tr><td><b>O que não fazer</b></td><td>Não inventar, não trocar as minhas palavras</td></tr>
+<tr><td><b>Como entregar</b></td><td>Tamanho, formato e "me pergunte antes"</td></tr></table>
+
+<h2>💬 No Chat: para destravar</h2>
+${pedido('Descobrir o que falta','Vou te contar uma ideia solta. Não escreva nada ainda. Me faça 3 perguntas, uma por vez, para entender o que eu quero. Minha ideia: [conte aqui].')}
+${pedido('Ouvir se o texto tem alma','Leia este texto como se fosse a minha cliente. Aponte onde ele está genérico ou prometendo demais. Não reescreva, só aponte. Texto: [cole aqui].')}
+
+<h2>📁 Nos Projetos: para ela te conhecer</h2>
+<p>Aqui está o pulo do gato. Crie um Projeto chamado <b>Minha marca</b> e alimente aos poucos.</p>
+${steps('Crie o Projeto <b>Minha marca</b>.','Anexe a transcrição da entrevista e o documento 1.','Cole o pedido 1, leia o resultado e corrija o que não parece você.','Salve o resultado como documento e anexe no próprio Projeto.','Siga para os próximos pedidos. Cada um se apoia no anterior.')}
+${pedido('1. Meu retrato de marca','Leia a minha entrevista e o documento 1. Organize em quatro partes: o que é só meu, o que eu trago de antes, o que a mulher sente comigo e como as pessoas me reconhecem. Use as minhas palavras e coloque entre aspas as minhas frases. Onde faltar informação, escreva "falta contar" e não invente.')}
+${pedido('2. Minha cliente por dentro','Com base nos trechos de conversa anexados, descreva a minha cliente: o que ela sente, o que já tentou, o que deseja, o que a faz hesitar e como ela fala. Separe o que ela disse do que você está supondo.')}
+${pedido('3. Minhas ofertas explicadas','Para cada oferta minha, escreva: para quem é, o que inclui, quanto dura, para quem não é e o que eu não prometo. Me pergunte o que não souber.')}
+${pedido('4. Roteiros e calendário no meu ritmo','Eu tenho [horas] por semana e estou em fase de [recolhimento, criação, expansão ou colheita]. Proponha o que publicar nas próximas duas semanas dentro disso. Mostre só as ideias e espere eu escolher antes de escrever.')}
+
+<h2>🧺 No Cowork: para ela fazer junto</h2>
+<p>Precisa de plano pago e, para mexer nos seus arquivos, do aplicativo no computador. Use uma <b>cópia</b> da pasta. Quem não tiver, acompanha a demonstração e faz o pedido no Projeto, anexando os arquivos.</p>
+${pedido('Arrumar a casa','Olhe a pasta que eu liberei e me proponha uma organização por assunto. Não mova, não renomeie e não apague nada antes do meu ok.')}
+${pedido('Áudios que viram acervo','Leia todas as transcrições da pasta. Crie um documento com as histórias que eu conto, os temas que se repetem e as minhas frases mais fortes, dizendo de qual arquivo veio cada uma.')}
+${pedido('O que funciona no meu feed','Leia os prints e números dos meus posts. Monte uma tabela com tema, formato, comentários e salvamentos. Diga o que se repete nos que foram bem e avise onde a amostra é pequena demais para concluir.')}
+${pedido('Rascunho do meu guia','Com as minhas transcrições, proponha o sumário de um guia para a minha cliente. Depois do meu ok, escreva o primeiro capítulo num documento, só com o que eu realmente disse.')}
+<div class="flag">Chat para destravar, Projeto para ela te conhecer, Cowork para ela pôr a mão junto. E você revisa tudo, tá?</div>`;
+
+// organização final: pedidos recolhidos, nomes claros e datas no menu
+const s10=P.find(p=>p[2]==='Do seu desejo à ferramenta');
+const ag=s10[3].match(/<h2>"Ainda não sei[\s\S]*?(?=\s*<h2>A receita)/);
+if(ag)s10[3]=s10[3].replace(ag[0],'')+ag[0];
+s10[3]=s10[3].replace(/<h3>([^<]*)<\/h3><pre>([\s\S]*?)<\/pre>/g,'<details><summary>$1</summary><pre>$2</pre></details>')
+  .replace('<h2>💬','<p><b>Clique no nome do pedido para abrir.</b></p><h2>💬');
+const NOMES={'Parte 1 · entender':'07/12 · entender','Parte 1 · ferramentas':'07/12 · ferramentas','Parte 1 · o mapa':'07/12 · o mapa','Parte 1 · na prática':'07/12 · na prática','Tarefas':'07/12 · tarefas','Parte 2 · instalar':'Só dia 19/12 · instalar','Parte 2 · missões':'Só dia 19/12 · missões'};
+P.forEach(p=>{p[0]=NOMES[p[0]]||p[0];p[3]=p[3].replace(/[Dd]ocumento 1/g,'documento <b>Antes de pedir, se apresente</b>')});
+// o plano do dia 19 vem antes das instalações
+const plano=P.splice(P.findIndex(p=>p[2]==='O que vamos construir'),1)[0];plano[0]='Só dia 19/12 · instalar';
+P.splice(P.findIndex(p=>p[2]==='Antes de instalar'),0,plano);
+
+const toc=document.getElementById('toc'),main=document.getElementById('main');let grupo;
+P.forEach(([g,i,t,h],k)=>{
+  const n=String(k+1).padStart(2,'0');
+  if(g!==grupo){toc.insertAdjacentHTML('beforeend',`<h4>${g}</h4>`);grupo=g}
+  toc.insertAdjacentHTML('beforeend',`<a href="#s${k}"><span class="num">${n}</span> ${t}</a>`);
+  main.insertAdjacentHTML('beforeend',`<section id="s${k}"><div class="eyebrow">${n} · ${g}</div>${h.replace('<h1>','<h2 class="sec">').replace('</h1>','</h2>')}</section>`);
+});
+main.insertAdjacentHTML('beforeend',`<section class="closing"><div class="eyebrow">Para levar</div><h2>A marca já tava lá antes de você abrir qualquer ferramenta.</h2><p>Vá no seu ritmo, rainha. A IA ajuda a organizar e a construir, e quem governa é você.</p><div class="task"><h3>Próximo encontro: 19/12, das 9h às 12h</h3><p>Traga os três documentos preenchidos e o computador carregado.</p></div></section>`);
+const links=[...toc.querySelectorAll('a')];
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id));const a=toc.querySelector('a.active');a&&a.scrollIntoView({block:'nearest'})}}),{rootMargin:'-15% 0px -75% 0px'});
+P.forEach((_,k)=>obs.observe(document.getElementById('s'+k)));
+main.addEventListener('click',e=>{const p=e.target.closest('pre');if(p&&navigator.clipboard)navigator.clipboard.writeText(p.textContent).then(()=>{p.classList.add('ok');setTimeout(()=>p.classList.remove('ok'),1500)})});
+</script>
+</body>
+</html>
